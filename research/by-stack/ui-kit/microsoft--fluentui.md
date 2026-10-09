@@ -71,3 +71,21 @@ motionTokens（时长/曲线数字）
 ## 表头增补（2026-08-20）
 
 同仓 `react-table`：`TableHeaderCell` 拆 `root`（轨道 / columnheader）+ `button`（排序）+ `sortIcon`（仅 `sortDirection` 有值）+ `aside`（resize 兄弟）。hover 画在 **root 矩形底**上，因此 button 可以 `width:100%`。Yohu 排序用圆角 `.yohu-interactive`，不能抄满宽按钮，否则高亮片会冒充列区域。`aside` 与 AG Grid `eResize` 一样是兄弟，不进标题。
+
+## Nav 指示条增补（2026-09-22）
+
+同仓 `@fluentui/react-nav`（`packages/react-components/react-nav/library/src`，克隆 `%TEMP%/YoAgentResearch/_pull/microsoft--fluentui`）。
+
+`sharedNavStyles.styles.ts` 把侧栏选中拆成三项，**没有滑块**：
+
+| 通道 | 实现 | 时长 |
+|------|------|------|
+| french fry | 选中项 `::after`：4×20、circular、`marginInlineStart: -16px`；`animationName` 把 background 从 transparent 播到 brand | `durationFaster` + `curveLinear` |
+| 行底 | `transitionProperty: 'background'`（只要底，不要 transform） | 同上 |
+| 图标 | Regular / Filled 叠格交叉淡入；选中色 `colorNeutralForeground2BrandSelected` | 同上 |
+| 文案 | `body1` → `body1Strong` 换 class；未选 `colorNeutralForeground2` | 直切 |
+
+PR #31720 作者明确拒绝 Tabs 式 slide：「We're staying simple」。
+
+**能直接用：** 项内指示条；底只过渡 background；色/字重不插值。  
+**不要用：** 4px 宽（Yohu 对齐 WinUI token 3）；引进 Griffel；整项 scale。

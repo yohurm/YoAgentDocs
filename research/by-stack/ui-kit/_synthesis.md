@@ -13,6 +13,7 @@ stack:
 
 | 仓库 / 主题 | 一句话 | 利用方式 |
 |-------------|--------|----------|
+| [HarmonyOS 多选松开](harmony--multi-select-drag-release.md) | Gather 子节点同一次 250ms SHARP 各自回原点，结束回调摘节点 | reuse-pattern：一浮层、一起回家、回调卸载；anti-pattern：逐张 delay、等子节点 transitionend |
 | [clauderic/dnd-kit](clauderic--dnd-kit.md) | 虚拟列表换位：DragOverlay + 源行占位 + arrayMove | reuse-pattern：浮层与源分离；anti-pattern：引进 dnd-kit |
 | [atlassian/pragmatic-drag-and-drop](atlassian--pragmatic-drag-and-drop.md) | closest-edge 插缝线，2px selected | reuse-pattern：缝不是行顶；anti-pattern：引进 Atlaskit |
 | [工作台命令带分区](desktop--workbench-command-band.md) | 标题铬与 Command band 分权；空态安静；文档命令留在画布 | reuse-pattern：URL 不下 caption 行 |
@@ -35,7 +36,13 @@ stack:
 | [bindSheet 全量](harmony--bindsheet-full.md) | SIDE 无档无条；同面板返回 ≠ 再弹一层 | reuse-pattern：关闭关整棵；anti-pattern：FAQ 800ms 自写滑页 |
 | [arkui_ace_engine Tabs 动效](openharmony--arkui_ace_engine-tabs-motion.md) | TabBarPattern 弹簧 / Symbol 触发 / duration=0 | reuse-pattern：listItemSwipeSpring |
 | [Spatialization HdsTabs 隐藏](HarmonyOS_Samples--Spatialization.md) | 滚动方向调 applyHide/Show，曲线在 HDS | lesson-only：应用不自写藏栏 |
-| [microsoft/fluentui react-motion](microsoft--fluentui.md) | atom → Presence 工厂 → Fade；enter/exit 默认同时长 | reuse-pattern：换牌原语与按钮分层 |
+| [microsoft/fluentui react-motion](microsoft--fluentui.md) | atom → Presence 工厂 → Fade；enter/exit 默认同时长 | reuse-pattern：换牌原语与按钮分层；anti-pattern：引进 react-motion、Tabs 式滑块、Nav french fry（侧栏已改走鸿蒙/Mac） |
+| [microsoft/microsoft-ui-xaml NavigationView](microsoft--microsoft-ui-xaml.md) | 选中条 token 3×16 r=2；跨项 composition 位移 | anti-pattern：列表 french fry 与跨项滑块（2026-09-22 起侧栏不再采用） |
+| [桌面侧栏项选中](desktop--nav-item-selected.md) | 鸿蒙软底+色瞬时+导航 DOWN bounce × Mac 圆角 fill | reuse-pattern：分通道；anti-pattern：WinUI 条、整项 scale、字色插值、列表滑块 |
+| [b3ll/Motion](b3ll--Motion.md) | 独立弹簧引擎；动 center/opacity；关隐式 CA | adapt：bounce/软底；anti-pattern：进程内改 layout |
+| [MengTo/Spring](MengTo--Spring.md) | 命名特效 pop/squeeze | anti-pattern：整项 scale；lesson-only：位移走 transform |
+| [almonk/bonsplit](almonk--bonsplit.md) | macOS Tab 120fps | anti-pattern：Tab 铬抄到列表行 |
+| [amosgyamfi/open-swiftui-animations](amosgyamfi--open-swiftui-animations.md) | Symbol Effects / springs | adapt：动图标不动整行 |
 | [radix-ui/primitives Presence](radix-ui--primitives.md) | 布尔进出场状态机，不管视觉；Collapsible 关前量高 | reuse-pattern：Presence ≠ Swap；关窗先锁盒 |
 | [桌面 Dialog 用后高](desktop--dialog-used-height.md) | Fluent 量一次写关键帧；鸿蒙关窗只淡出缩放；RO 盯插值盒会吃掉行程 | reuse-pattern：意图驱动 hug-travel；anti-pattern：关窗清 height / exit fill-flex |
 | [HarmonyOS 圆角参数](harmony--corner-radius.md) | 4/8/16/20/32vp 层级；圆弧 RRect；clip 与半径分权 | reuse-pattern：同几何 fill+clip；Rosen 比例缩放 |
@@ -81,6 +88,8 @@ stack:
 - 组件（Tabs/Sheet）只叠官方允许溢出的那一层，不要在应用侧再画发丝线圈。
 - Tabs 指尖光是 **同一节点上的 Rosen 点光源**（BORDER_CONTENT，z=80vp），不是 Sheet/Menu 的 SDF `edgeLight` overlay。`lightColor` 只进 L6。
 - **HdsTabs 动效五通道分权：** 切页时长、图标 bounce、栏显隐、材质按压/光、MiniBar。底部页签切页默认 **0ms**；选中反馈是 Symbol `BounceSymbolEffect` DOWN，不是整栏 scale。栏显隐的对象是 **TabBar 节点 `setTabBarTranslate`**（ArkUI `UpdateTransformTranslate`），和 interactive / 点光源不是一条链。`setTabBarOpacity` 是独立 API，不能用淡出玻璃冒充整栏离场。
+- **侧栏项选中通道分权（2026-09-22，排除微软）：** 软底 100ms 色/透明度；字色与字重瞬时；导航图标 DOWN bounce（150ms 弹簧，首次 bind 不弹）。Mac 源列表与鸿蒙 List 都没有起边 french fry。禁止整项 scale、禁止列表滑块换行。Tab 滑块只属于 `YoIndicator`。
+
 
 ### Dialog 空间弹出（2026-08-20 增补）
 
@@ -264,6 +273,15 @@ Liquid Glass（2026-09-04）：规范读 WWDC 219/284 + UIKit JSON。实现读 Q
 - **不要引进** `@dnd-kit/*` 或 Atlaskit。几何留在 YoUI L2/L3。
 
 入选 2：`clauderic/dnd-kit`、`atlassian/pragmatic-drag-and-drop`。落选：SortableJS（DOM 重排、虚拟列表不友好）、hello-pangea/dnd（rbdnd 移植，模型同构）。
+
+### 多选松开回家（2026-10-08）
+
+主题：桌面多选拖动松开后预览怎么回去。源码是 ace_engine `RemoveGatherNodeWithAnimation`（HEAD `30c7d1e`）。笔记：[HarmonyOS 多选松开](harmony--multi-select-drag-release.md)。
+
+- **一起回家。** 每个 Gather 子节点在同一次 250ms SHARP 里回到自己的 `child.offset`，scale 1、转角 0、不透明度 1。没有逐张 delay。
+- **结束回调摘节点。** 卸载挂在动画 `OnFinishEvent`，不挂在子节点 `transitionend`。
+- **扇面只是跟指针。** 主预览 1.05；最后两张子预览 +8°/0.6、−8°/0.3。这不是松开的时序。
+- **不要第二沓静置牌。** 源行留在列表里变灰，预览是唯一画面。
 
 ### 桌面深色色板（2026-09-11 增补）
 
