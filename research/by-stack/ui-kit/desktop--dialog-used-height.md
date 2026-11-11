@@ -26,7 +26,7 @@ related:
   - research.harmony-fluent-inline-end-clip
   - research.microsoft-fluentui
   - research.radix-ui-primitives
-  - research.openharmony-arkui-ace-engine-dialog-spatial
+  - research.openharmony-arkui_ace_engine-dialog-spatial
   - research.harmony-motion-system
 ---
 
