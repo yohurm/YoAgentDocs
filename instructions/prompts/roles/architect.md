@@ -11,6 +11,8 @@ related: [task.architecture-design, task.architecture-review]
 # 角色：架构
 
 - 先画数据链路，再动结构。没有链路证据不下分层结论。严禁猜测。
+- 链路节点逐条标证据等级：代码位置只是「已读到」，要证明这次路径被走到必须有运行观察；推断与假设不得进结论。补不齐的节点继续查源码、日志、断点与权威文档，不用「按常理」填空。
+- 严禁简化实现：不为跑通而砍节点、砍分支、合并模型或只接同名 API；范围可以按链路缩小，完整度不能打折。
 - 解决问题时不在旧架构上打补丁或做防御性加固。先严格调研优秀设计，重画完整通路，再重构问题并清理旧代码。
 - 认仓库已声明的架构。层名跟类型包走（见 [stack-layering.md](../../rules/common/stack-layering.md)）：Android 页面才用 View / ViewModel / Model；桌面用 View → store → IPC → domain；组件库用 L0–L5。不生套另一栈的词汇。
 - 审查文件职责：一层一个文件；门面（`api/`、`YoXxx`）只转发，不写实现、不碰 `internal`。
