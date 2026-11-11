@@ -28,6 +28,7 @@ related:
   - research.radix-ui-primitives
   - research.harmony-motion-system
   - research.harmony-fluent-inline-end-clip
+  - research.synthesis.ui-kit
 ---
 
 # 桌面尺寸行程：命令式、同拍起程、横轴同构

@@ -1,4 +1,4 @@
-﻿---
+---
 id: research.workbench-layout-multisource-unification
 type: topic-study
 status: active
@@ -23,10 +23,13 @@ source:
     - %TEMP%/YoAgentResearch/squidfunk--mkdocs-material
 studied_at: 2026-09-08
 updated_at: 2026-09-08
-related: [research.freeCodeCamp-devdocs, research.vuejs-vitepress, research.squidfunk-mkdocs-material, research.synthesis.ui-kit]
+related: [research.freeCodeCamp-devdocs, research.vuejs-vitepress, research.squidfunk-mkdocs-material, research.desktop-frameless-hero-layout, research.desktop-workbench-command-band, research.synthesis.ui-kit]
 ---
 
 # 现代文档工作台 UI 布局拓扑与多轨数据源统一化架构
+
+> **以后续结论为准（2026-09-08 起）。**
+> 本文给出的 38px 融合顶栏 / 22px 底栏 / CanvasDock 模块切分是当时的方向；标题铬与命令带的最终分区是 [桌面标题铬与命令带分区](desktop--workbench-command-band.md)（TITLEBAR = 身份 + 拖拽 + 三键，COMMAND BAND = 侧栏开关 | URL | 载入 | 视图 | 大纲 | 设置），两者冲突时以该文为准。「多轨数据归一 + 单次 batch 状态迁移」这条仍然有效。
 
 ## 背景
 

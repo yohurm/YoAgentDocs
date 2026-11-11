@@ -78,6 +78,12 @@ stack:
 | [AOSP logcat -v color](android--logcat-v-color.md) | CLI：V 灰 D 蓝 I 绿 W 橙；Fatal===Error 同红 | reuse-pattern：五档色相；anti-pattern：抄 256 霓虹、Fatal 不加深 |
 | [AS Logcat V2 色板](JetBrains--android-logcat-colors.md) | 字母色块 + 消息另键；Assert 更深红不是紫 | reuse-pattern：Fatal 深于 Error；anti-pattern：社区紫、Tag 调色板 |
 | [pidcat](JakeWharton--pidcat.md) | 字母表 VDIWEF；徽章蓝绿黄红；Fatal 同 Error | reuse-pattern：徽章强调；anti-pattern：Tag LRU 换色 |
+| [桌面尺寸行程：命令式同拍起程](desktop--commanded-travel.md) | 意图拍内写 `data-travel=used`；横轴与竖轴共用一套 Travel；paint 前量换牌宽 | reuse-pattern：先锁 from 再写 to；anti-pattern：hold + rAF 再起程、侧轨 snap、双 rAF |
+| [freeCodeCamp/devdocs](freeCodeCamp--devdocs.md) | 中央只有一个权威 Content；Menu / Sidebar / Resizer / Content 各自一道边界 | reuse-pattern：Single Active View、分栏边界隔离；anti-pattern：`app.views.*` 全局命名空间 |
+| [squidfunk/mkdocs-material](squidfunk--mkdocs-material.md) | `md-grid` 三栏自底向上对齐；左右侧栏各自独立 overflow 粘性停靠 | reuse-pattern：栅格统一对齐、侧栏独立滚动轨；anti-pattern：checkbox 装状态机 |
+| [vuejs/vitepress](vuejs--vitepress.md) | VPSidebar / VPDoc / VPDocAside 严格划界；顶栏（Chrome）只管全局 | reuse-pattern：Chrom 与 Canvas 解耦、TOC curtain 渐隐；anti-pattern：组件内各自 fetch 多轨数据 |
+| [无边框 Hero 与三键几何](desktop--frameless-hero-layout.md) | 40px 标题栏 drag / no-drag 分权；三键 46×满高直角，关闭 `#e81123` | reuse-pattern：三键几何与 drag 区；anti-pattern：启动填默认文档、营销空态（2026-09-08 起废弃） |
+| [工作台多轨统一](workbench--layout-multisource-unification.md) | 四层横向条带拆成 Chrome / 两侧栏 / 底栏 / 画布；UnifiedDocResource + 单次 batch 迁移 | reuse-pattern：多轨数据归一、原子状态迁移；anti-pattern：PreviewHeader + MetaBar + History Pills 堆叠 |
 
 ## 共同架构经验
 
@@ -89,6 +95,9 @@ stack:
 - Tabs 指尖光是 **同一节点上的 Rosen 点光源**（BORDER_CONTENT，z=80vp），不是 Sheet/Menu 的 SDF `edgeLight` overlay。`lightColor` 只进 L6。
 - **HdsTabs 动效五通道分权：** 切页时长、图标 bounce、栏显隐、材质按压/光、MiniBar。底部页签切页默认 **0ms**；选中反馈是 Symbol `BounceSymbolEffect` DOWN，不是整栏 scale。栏显隐的对象是 **TabBar 节点 `setTabBarTranslate`**（ArkUI `UpdateTransformTranslate`），和 interactive / 点光源不是一条链。`setTabBarOpacity` 是独立 API，不能用淡出玻璃冒充整栏离场。
 - **侧栏项选中通道分权（2026-09-22，排除微软）：** 软底 100ms 色/透明度；字色与字重瞬时；导航图标 DOWN bounce（150ms 弹簧，首次 bind 不弹）。Mac 源列表与鸿蒙 List 都没有起边 french fry。禁止整项 scale、禁止列表滑块换行。Tab 滑块只属于 `YoIndicator`。
+- **工作台分区先定轴再定皮（2026-09-08）：** DevDocs / VitePress / MkDocs-Material 三家收敛到同一拓扑——顶栏只管全局、左侧主导航、中央单一权威正文宿主、右侧本页 TOC、底栏只放只读指标。横向条带（地址栏 + 视图段器 + 元数据条 + 历史 Pills）拆进这五块，不做垂直堆叠。定区以 [桌面标题铬与命令带分区](desktop--workbench-command-band.md) 为准；[工作台多轨统一](workbench--layout-multisource-unification.md) 的 38px 融合顶栏与 22px 底栏是当时的量，冲突时让位。
+- **多轨数据必须归一在画布之上：** 网络拉取、Markdown 转换、TOC 派生、专栏自动展开合成一次 batch 迁移，画布 / 侧栏 / 大纲 / 底栏同拍就绪；禁止各视图组件自己 fetch 并各持一份 Signal。中央阅读区同一时刻只允许一个受控渲染器（Single Active View）。
+- **尺寸行程走「同一布局回合起程」：** 意图拍内先锁 from 再写 to，横轴与竖轴共用同一套 Travel 原语（`resolveTravel`），换牌目标宽在 paint 前量。hold 一帧再 rAF、侧轨 snap、双 rAF 都会让左右生硬。
 
 
 ### Dialog 空间弹出（2026-08-20 增补）

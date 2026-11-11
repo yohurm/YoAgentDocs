@@ -15,7 +15,7 @@ source:
   url: https://github.com/squidfunk/mkdocs-material
   cloned_to: "%TEMP%/YoAgentResearch/squidfunk--mkdocs-material"
 studied_at: 2026-09-08
-related: [research.vuejs-vitepress, research.synthesis.ui-kit]
+related: [research.vuejs-vitepress, research.freeCodeCamp-devdocs, research.workbench-layout-multisource-unification, research.synthesis.ui-kit]
 ---
 
 # squidfunk/mkdocs-material（网格分区与双侧栏拓扑）

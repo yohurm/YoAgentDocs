@@ -15,7 +15,7 @@ source:
   url: https://github.com/vuejs/vitepress
   cloned_to: "%TEMP%/YoAgentResearch/vuejs--vitepress"
 studied_at: 2026-09-08
-related: [research.synthesis.ui-kit]
+related: [research.freeCodeCamp-devdocs, research.squidfunk-mkdocs-material, research.workbench-layout-multisource-unification, research.synthesis.ui-kit]
 ---
 
 # vuejs/vitepress（工作台布局与三栏分区体系）

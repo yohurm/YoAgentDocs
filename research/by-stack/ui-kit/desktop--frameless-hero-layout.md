@@ -1,4 +1,4 @@
-﻿---
+---
 id: research.desktop-frameless-hero-layout
 type: topic-study
 status: active
@@ -17,10 +17,13 @@ source:
     - raycast/extensions
     - arc-browser
 studied_at: 2026-09-08
-related: [research.workbench-layout-multisource-unification, research.synthesis.ui-kit]
+related: [research.workbench-layout-multisource-unification, research.desktop-workbench-command-band, research.desktop-winui-titlebar-chrome, research.synthesis.ui-kit]
 ---
 
 # 现代 Windows 桌面应用交互规范：初始空态、无边框标题栏三键与单点拓扑
+
+> **状态：营销空态部分已废弃（2026-09-08 起）。**
+> 下述「初始空态矩阵」里的产品徽章、精选官方文档卡片网格、极客快捷键清单**不再采用**；空态改为安静可输入，见 [桌面标题铬与命令带分区](desktop--workbench-command-band.md)。标题栏三键几何（46×满高直角、关闭 `#e81123`）仍然有效，落地见 [WinUI 标题栏三键](desktop--winui-titlebar-chrome.md)。
 
 ## 背景与核心准则
 1. **禁止硬编码默认文档**：顶级桌面生产力工具（VS Code, Arc, Raycast, Linear）严禁在启动时默认填入并自动拉取某具体文档。启动必须是零依赖、TTI < 16ms 的纯粹初始空态（Hero State），由用户掌控意图。

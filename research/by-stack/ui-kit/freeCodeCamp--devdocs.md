@@ -15,7 +15,7 @@ source:
   url: https://github.com/freeCodeCamp/devdocs
   cloned_to: "%TEMP%/YoAgentResearch/freeCodeCamp--devdocs"
 studied_at: 2026-09-08
-related: [research.vuejs-vitepress, research.synthesis.ui-kit]
+related: [research.vuejs-vitepress, research.squidfunk-mkdocs-material, research.workbench-layout-multisource-unification, research.synthesis.ui-kit]
 ---
 
 # freeCodeCamp/devdocs（多文档流与工作台分栏分区体系）
