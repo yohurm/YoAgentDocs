@@ -51,7 +51,7 @@ related: [role.architect, playbook.architecture-review, experience.public.archit
 
 ## 完成标准
 
-审查清单与本轮验收**全部通过**才允许总结。缺一项就继续查链路，不要先交 90%。
+审查清单与本轮验收**全部通过**才允许总结。缺一项就继续查链路，必须 100% 收尾。
 
 - 审查清单可勾选（含文件职责、API 门面、无兼容层）。
 - 未改代码也有设计前链路；已改则设计前/后都有。
