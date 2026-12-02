@@ -16,4 +16,4 @@ related: [root.catalog]
 | [roles/](roles/) | 任务加载的身份 |
 | [shorts/](shorts/) | 仅供人复制；Agent 不依赖 |
 
-任务：`online-deep-research`、`architecture-design`、`architecture-review`、`implement`、`bug-fix`。
+任务：`online-deep-research`、`architecture-design`、`architecture-review`、`product-ui-redesign`、`implement`、`bug-fix`。
